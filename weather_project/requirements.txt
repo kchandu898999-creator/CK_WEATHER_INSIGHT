@@ -8,3 +8,4 @@ gunicorn==23.0.0
 django-allauth==0.63.6
 reportlab==4.2.2
 PyJWT==2.10.1
+cryptography==45.0.5
