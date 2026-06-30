@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">
+    📊 Weather Search Analytics
+</h2>
+
+<!-- Analytics Cards -->
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card shadow text-center p-3">
+            <h4>🔍 Total Searches</h4>
+            <h2>{{ total_searches }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow text-center p-3">
+            <h4>🏙️ Most Searched City</h4>
+
+            {% if most_searched_city %}
+                <h2>{{ most_searched_city.city }}</h2>
+            {% else %}
+                <h2>N/A</h2>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow text-center p-3">
+            <h4>🌡️ Average Temperature</h4>
+            <h2>{{ average_temp }}°C</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- Chart -->
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+
+        <h3 class="text-center mb-4">
+            📈 Search Count by City
+        </h3>
+
+        <canvas id="cityChart"></canvas>
+
+    </div>
+</div>
+
+<!-- History Table -->
+
+<div class="card shadow">
+    <div class="card-body">
+
+        <h3 class="mb-3">
+            📜 Search History
+        </h3>
+
+        <table class="table table-striped">
+
+            <thead>
+
+                <tr>
+                    <th>City</th>
+                    <th>Date</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for item in logs %}
+
+                <tr>
+                    <td>{{ item.city }}</td>
+                    <td>{{ item.created_at }}</td>
+                </tr>
+
+            {% empty %}
+
+                <tr>
+                    <td colspan="2">
+                        No Search History Found
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('cityChart');
+
+new Chart(ctx, {
+    type: 'bar',
+
+    data: {
+
+        labels: [
+            {% for city in city_stats %}
+                "{{ city.city }}",
+            {% endfor %}
+        ],
+
+        datasets: [{
+            label: 'Search Count',
+
+            data: [
+                {% for city in city_stats %}
+                    {{ city.count }},
+                {% endfor %}
+            ],
+
+            backgroundColor: [
+                '#0d6efd',
+                '#198754',
+                '#ffc107',
+                '#dc3545',
+                '#6610f2',
+                '#20c997'
+            ]
+        }]
+    },
+
+    options: {
+        responsive: true
+    }
+});
+
+</script>
+
+{% endblock %}
