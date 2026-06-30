@@ -130,8 +130,12 @@ def _get_database_config():
         'CONN_MAX_AGE': 600,
     }
 
+  
 DATABASES = {
-    'default': _get_database_config()
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+    )
 }
 
 
