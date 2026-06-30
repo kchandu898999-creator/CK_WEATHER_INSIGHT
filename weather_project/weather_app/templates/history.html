@@ -47,7 +47,11 @@
             📈 Search Count by City
         </h3>
 
-        <canvas id="cityChart"></canvas>
+        {% if city_stats %}
+            <canvas id="cityChart"></canvas>
+        {% else %}
+            <p class="text-center text-muted mb-0">No search history available.</p>
+        {% endif %}
 
     </div>
 </div>
@@ -98,50 +102,46 @@
     </div>
 </div>
 
-<!-- Chart.js -->
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
+{% block extra_js %}
+{% if city_stats %}
 <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const ctx = document.getElementById('cityChart');
+    if (!ctx) {
+        return;
+    }
 
-const ctx = document.getElementById('cityChart');
-
-new Chart(ctx, {
-    type: 'bar',
-
-    data: {
-
-        labels: [
-            {% for city in city_stats %}
-                "{{ city.city }}",
-            {% endfor %}
-        ],
-
-        datasets: [{
-            label: 'Search Count',
-
-            data: [
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: [
                 {% for city in city_stats %}
-                    {{ city.count }},
+                    "{{ city.city }}",
                 {% endfor %}
             ],
-
-            backgroundColor: [
-                '#0d6efd',
-                '#198754',
-                '#ffc107',
-                '#dc3545',
-                '#6610f2',
-                '#20c997'
-            ]
-        }]
-    },
-
-    options: {
-        responsive: true
-    }
+            datasets: [{
+                label: 'Search Count',
+                data: [
+                    {% for city in city_stats %}
+                        {{ city.count }},
+                    {% endfor %}
+                ],
+                backgroundColor: [
+                    '#0d6efd',
+                    '#198754',
+                    '#ffc107',
+                    '#dc3545',
+                    '#6610f2',
+                    '#20c997'
+                ]
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
 });
-
 </script>
-
+{% endif %}
+{% endblock %}
 {% endblock %}

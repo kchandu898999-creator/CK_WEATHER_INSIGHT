@@ -5,7 +5,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.forms import PasswordChangeForm
-from django.db.models import Count
+from django.db.models import Count, Avg
 from django.http import HttpResponse
 from reportlab.pdfgen import canvas
 from .forms import RegisterForm, UserUpdateForm, ProfileUpdateForm
@@ -234,7 +234,22 @@ def register(request):
 @login_required
 def history(request):
     logs = WeatherLog.objects.filter(user=request.user)
-    return render(request, 'history.html', {'logs': logs})
+    total_searches = logs.count()
+    city_stats = logs.values('city').annotate(count=Count('city')).order_by('-count')[:6]
+    most_searched_city = city_stats.first() if city_stats else None
+    average_temp = None
+    if logs:
+        avg = logs.aggregate(avg_temp=Avg('temperature'))['avg_temp']
+        if avg is not None:
+            average_temp = round(avg, 1)
+    
+    return render(request, 'history.html', {
+        'logs': logs,
+        'total_searches': total_searches,
+        'city_stats': city_stats,
+        'most_searched_city': most_searched_city,
+        'average_temp': average_temp
+    })
 
 
 @login_required

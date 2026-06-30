@@ -19,7 +19,7 @@
                     <div class="mb-4 text-center">
                         <label class="form-label fw-semibold d-block mb-3">Profile Photo</label>
                         <div class="d-flex flex-column align-items-center gap-3">
-                            <img src="{% if user.profile.avatar %}{{ user.profile.avatar.url }}{% else %}https://cdn-icons-png.flaticon.com/512/3135/3135715.png{% endif %}" 
+                            <img src="{{ user.profile.avatar_url }}" 
                                  alt="Profile Preview" 
                                  class="rounded-circle border border-2 border-white"
                                  id="avatar-preview"

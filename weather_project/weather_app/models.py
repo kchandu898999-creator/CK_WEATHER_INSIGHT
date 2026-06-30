@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 from django.contrib.auth.models import User
 from PIL import Image
@@ -47,6 +48,16 @@ class UserProfile(models.Model):
 
     def __str__(self):
         return f"{self.user.username}'s Profile"
+
+    @property
+    def avatar_url(self):
+        if self.avatar and self.avatar.name:
+            try:
+                if self.avatar.storage.exists(self.avatar.name):
+                    return self.avatar.url
+            except Exception:
+                pass
+        return f"{settings.STATIC_URL.rstrip('/')}/images/default-user.png"
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)

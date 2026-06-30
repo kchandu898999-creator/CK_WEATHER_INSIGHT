@@ -13,7 +13,7 @@
                 <div class="avatar-container mb-4">
                     <div class="avatar-wrapper">
                         <div class="avatar-glow-ring"></div>
-                        <img src="{% if user.profile.avatar %}{{ user.profile.avatar.url }}{% else %}https://cdn-icons-png.flaticon.com/512/3135/3135715.png{% endif %}" 
+                        <img src="{{ user.profile.avatar_url }}" 
                              alt="Profile"
                              class="profile-avatar">
                         <!-- Floating Particles -->

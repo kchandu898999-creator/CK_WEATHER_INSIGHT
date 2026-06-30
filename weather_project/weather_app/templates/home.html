@@ -189,64 +189,91 @@
     </div>
 </div>
 
+{% elif weather_data %}
+
+<div class="card mt-4 shadow">
+    <div class="card-body text-center text-muted">
+        <h3 class="text-center mb-4">📈 Temperature Trend</h3>
+        <p class="mb-0">No temperature history available.</p>
+    </div>
+</div>
+
 {% endif %}
 
 
+{% block extra_js %}
 {% if forecast_data %}
-
 <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const ctx = document.getElementById('tempChart');
+    if (!ctx) {
+        return;
+    }
 
-const ctx = document.getElementById('tempChart');
-
-new Chart(ctx, {
-    type: 'line',
-    data: {
-        labels: [
-            {% for day in forecast_data %}
-                "{{ day.date|slice:':10' }}",
-            {% endfor %}
-        ],
-        datasets: [{
-            label: 'Temperature (°C)',
-            data: [
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: [
                 {% for day in forecast_data %}
-                    {{ day.temp }},
+                    "{{ day.date|slice:':10' }}",
                 {% endfor %}
             ],
-            borderColor: '#00d4ff',
-            backgroundColor: 'rgba(0,212,255,0.2)',
-            borderWidth: 3,
-            tension: 0.4,
-            fill: true
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: {
-                labels: {
-                    color: 'white'
-                }
-            }
+            datasets: [{
+                label: 'Temperature (°C)',
+                data: [
+                    {% for day in forecast_data %}
+                        {{ day.temp }},
+                    {% endfor %}
+                ],
+                borderColor: '#00d4ff',
+                backgroundColor: 'rgba(0,212,255,0.2)',
+                borderWidth: 3,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+                tension: 0.4,
+                fill: true
+            }]
         },
-        scales: {
-            y: {
-                ticks: {
-                    color: 'white'
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: 'white'
+                    }
+                },
+                tooltip: {
+                    enabled: true
                 }
             },
-            x: {
-                ticks: {
-                    color: 'white'
+            scales: {
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Temperature (°C)',
+                        color: 'white'
+                    },
+                    ticks: {
+                        color: 'white'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Date',
+                        color: 'white'
+                    },
+                    ticks: {
+                        color: 'white'
+                    }
                 }
             }
         }
-    }
+    });
 });
-
 </script>
-
 {% endif %}
+{% endblock %}
 
 {% if stats %}
 
