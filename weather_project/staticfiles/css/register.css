@@ -1,0 +1,12 @@
+/* Register Page Styles - Reuse login styles */
+@import "login.css";
+
+/* Password Strength Styles */
+.password-strength .progress {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 10px;
+}
+
+.password-strength .progress-bar {
+    transition: all 0.3s ease;
+}
