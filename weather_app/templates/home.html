@@ -1,0 +1,412 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="text-center mb-4">
+    <h1 class="fw-bold">🌦️ CK Weather Insight</h1>
+    <p class="lead text-muted">
+        Real-Time Weather Analytics Dashboard
+    </p>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+{% if error_message %}
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        {{ error_message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <input
+                type="text"
+                id="cityInput"
+                name="city"
+                class="form-control"
+                placeholder="Enter City Name"
+                required
+            >
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">
+                🔍 Search
+            </button>
+        </div>
+    </div>
+</form>
+<div class="text-center mt-3">
+
+    <button
+        type="button"
+        class="btn btn-info me-2"
+        onclick="getLocation()">
+        📍 Use My Location
+    </button>
+
+    {% if weather_data %}
+    <a href="{% url 'download_report' %}"
+       class="btn btn-success">
+       📄 Download PDF Report
+    </a>
+    {% endif %}
+
+</div>
+
+{% if weather_data %}
+
+ 
+<div class="card mt-4 shadow border-0">
+    <div class="card-body">
+
+        <div class="text-center">
+
+            <h2>
+                {{ weather_data.city }},
+                {{ weather_data.country }}
+            </h2>
+
+            <a href="{% url 'add_favorite' weather_data.city %}"
+               class="btn btn-warning mt-2 mb-3">
+               ⭐ Add to Favorites
+            </a>
+
+            <br>
+
+            <img src="https://openweathermap.org/img/wn/{{ weather_data.icon }}@2x.png">
+
+            <h3>
+                {{ weather_data.temperature }} °C
+            </h3>
+
+            <p class="text-capitalize">
+                {{ weather_data.description }}
+            </p>
+
+        </div>
+
+        <hr>
+
+        <div class="row text-center">
+
+            <div class="col-md-4">
+                <h5>🌡️ Feels Like</h5>
+                <p>{{ weather_data.feels_like }} °C</p>
+            </div>
+
+            <div class="col-md-4">
+                <h5>💧 Humidity</h5>
+                <p>{{ weather_data.humidity }}%</p>
+            </div>
+
+            <div class="col-md-4">
+                <h5>💨 Wind Speed</h5>
+                <p>{{ weather_data.wind_speed }} m/s</p>
+            </div>
+
+        </div>
+
+        <div class="row text-center mt-3">
+
+            <div class="col-md-6">
+                <h5>📊 Pressure</h5>
+                <p>{{ weather_data.pressure }} hPa</p>
+            </div>
+
+            <div class="col-md-6">
+                <h5>👁️ Visibility</h5>
+                <p>{{ weather_data.visibility }} km</p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endif %}
+
+{% if forecast_data %}
+
+<h3 class="mt-5 mb-4 text-center">
+    📅 5-Day Forecast
+</h3>
+
+<div class="row justify-content-center">
+
+{% for day in forecast_data %}
+
+<div class="col-md-2">
+
+    <div class="card shadow-sm text-center mb-3 h-100">
+
+        <div class="card-body">
+
+            <p>
+                {{ day.date|slice:":10" }}
+            </p>
+
+            <img src="https://openweathermap.org/img/wn/{{ day.icon }}@2x.png">
+
+            <h5>
+                {{ day.temp }} °C
+            </h5>
+
+            <small class="text-capitalize">
+                {{ day.description }}
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+{% if forecast_data %}
+
+<div class="card mt-4 shadow">
+    <div class="card-body">
+        <h3 class="text-center mb-4">📈 Temperature Trend</h3>
+
+        <canvas id="tempChart"></canvas>
+    </div>
+</div>
+
+{% elif weather_data %}
+
+<div class="card mt-4 shadow">
+    <div class="card-body text-center text-muted">
+        <h3 class="text-center mb-4">📈 Temperature Trend</h3>
+        <p class="mb-0">No temperature history available.</p>
+    </div>
+</div>
+
+{% endif %}
+
+
+{% block extra_js %}
+{% if forecast_data %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const ctx = document.getElementById('tempChart');
+    if (!ctx) {
+        return;
+    }
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: [
+                {% for day in forecast_data %}
+                    "{{ day.date|slice:':10' }}",
+                {% endfor %}
+            ],
+            datasets: [{
+                label: 'Temperature (°C)',
+                data: [
+                    {% for day in forecast_data %}
+                        {{ day.temp }},
+                    {% endfor %}
+                ],
+                borderColor: '#00d4ff',
+                backgroundColor: 'rgba(0,212,255,0.2)',
+                borderWidth: 3,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: 'white'
+                    }
+                },
+                tooltip: {
+                    enabled: true
+                }
+            },
+            scales: {
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Temperature (°C)',
+                        color: 'white'
+                    },
+                    ticks: {
+                        color: 'white'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Date',
+                        color: 'white'
+                    },
+                    ticks: {
+                        color: 'white'
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endif %}
+{% endblock %}
+
+{% if stats %}
+
+<div class="row mt-4">
+
+    <div class="col-md-4">
+        <div class="card text-center p-3">
+            <h4>📈 Highest Temp</h4>
+            <h2>{{ stats.max_temp }}°C</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center p-3">
+            <h4>📉 Lowest Temp</h4>
+            <h2>{{ stats.min_temp }}°C</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center p-3">
+            <h4>📊 Average Temp</h4>
+            <h2>{{ stats.avg_temp }}°C</h2>
+        </div>
+    </div>
+
+</div>
+
+{% endif %}
+
+{% if aqi_data %}
+
+<div class="card mt-4 shadow border-0">
+    <div class="card-body text-center">
+
+        <h3>🌍 Air Quality Index</h3>
+
+        <h2>
+            AQI: {{ aqi_data.aqi }}/5
+        </h2>
+
+        <h5>
+            {{ aqi_data.status }}
+        </h5>
+
+    </div>
+</div>
+
+{% endif %}
+
+{% if weather_alert %}
+
+<div class="alert alert-warning text-center mt-4">
+    <h4>{{ weather_alert }}</h4>
+</div>
+
+{% endif %}
+
+
+{% if ai_insight %}
+
+<div class="card mt-3 shadow">
+    <div class="card-body text-center">
+
+        <h3>🤖 AI Weather Insight</h3>
+
+        <p class="lead">
+            {{ ai_insight }}
+        </p>
+
+    </div>
+</div>
+
+{% endif %}
+<script>
+
+function getLocation() {
+
+    if (navigator.geolocation) {
+
+        navigator.geolocation.getCurrentPosition(
+            success,
+            error
+        );
+
+    } else {
+
+        alert("Geolocation not supported");
+
+    }
+
+}
+
+function success(position) {
+
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+
+    fetch(
+        `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
+    )
+    .then(response => response.json())
+    .then(data => {
+
+        const city =
+            data.address.city ||
+            data.address.town ||
+            data.address.village ||
+            data.address.county;
+
+        document.getElementById("cityInput").value = city;
+
+        // Auto Search
+        document.querySelector("form").submit();
+
+    })
+    .catch(error => {
+
+        console.error(error);
+        alert("Unable to fetch city name");
+
+    });
+
+}
+
+function error() {
+
+    alert("Unable to get your location");
+
+}
+
+</script>
+
+{% endblock %}
+
+ 

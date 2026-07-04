@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">
+    ⭐ Favorite Cities
+</h2>
+
+<div class="row mb-4">
+
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-body">
+                <h3 class="mb-3">
+                    📌 Your Favorites
+                </h3>
+
+                <div class="row">
+                {% for city in favs %}
+                    <div class="col-md-4">
+                        <div class="card mb-3 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="mb-0">
+                                    ⭐ {{ city.city }}
+                                </h5>
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-white-50">No favorite cities added yet.</p>
+                {% endfor %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% if popular %}
+
+<div class="card shadow">
+    <div class="card-body">
+        <h3 class="mb-3">
+            🔥 Popular Cities
+        </h3>
+        <div class="row">
+        {% for city in popular %}
+            <div class="col-md-4">
+                <div class="card mb-3 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="mb-0">
+                            {{ city.city }} - {{ city.count }} searches
+                        </h5>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}
+

@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+
+<div class="auth-container d-flex align-items-center justify-content-center py-5">
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <i class="bi bi-cloud-sun text-primary display-3 mb-3"></i>
+            <h1 class="auth-title">CK Weather Insight</h1>
+            <p class="text-white-50">Create your account to get started.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <!-- Username -->
+            <div class="mb-3">
+                <label for="id_username" class="form-label text-white-75 fw-semibold">
+                    <i class="bi bi-person me-2"></i>Username
+                </label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0">
+                        <i class="bi bi-person text-white-50"></i>
+                    </span>
+                    {{ form.username }}
+                </div>
+                {% if form.username.errors %}
+                    <div class="text-danger small mt-1">{{ form.username.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label for="id_email" class="form-label text-white-75 fw-semibold">
+                    <i class="bi bi-envelope me-2"></i>Email
+                </label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0">
+                        <i class="bi bi-envelope text-white-50"></i>
+                    </span>
+                    {{ form.email }}
+                </div>
+                {% if form.email.errors %}
+                    <div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Password1 -->
+            <div class="mb-3">
+                <label for="id_password1" class="form-label text-white-75 fw-semibold">
+                    <i class="bi bi-lock me-2"></i>Password
+                </label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0">
+                        <i class="bi bi-lock text-white-50"></i>
+                    </span>
+                    {{ form.password1 }}
+                    <button class="btn btn-outline-secondary border-start-0 toggle-password" type="button" id="togglePassword1">
+                        <i class="bi bi-eye-slash text-white-50"></i>
+                    </button>
+                </div>
+                <div class="password-strength mt-2" id="passwordStrength">
+                    <div class="progress" style="height: 6px;">
+                        <div class="progress-bar" id="strengthBar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <small class="text-white-50 mt-1 d-block" id="strengthText"></small>
+                </div>
+                {% if form.password1.errors %}
+                    <div class="text-danger small mt-1">{{ form.password1.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Password2 -->
+            <div class="mb-4">
+                <label for="id_password2" class="form-label text-white-75 fw-semibold">
+                    <i class="bi bi-lock-fill me-2"></i>Confirm Password
+                </label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0">
+                        <i class="bi bi-lock text-white-50"></i>
+                    </span>
+                    {{ form.password2 }}
+                    <button class="btn btn-outline-secondary border-start-0 toggle-password" type="button" id="togglePassword2">
+                        <i class="bi bi-eye-slash text-white-50"></i>
+                    </button>
+                </div>
+                {% if form.password2.errors %}
+                    <div class="text-danger small mt-1">{{ form.password2.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Terms Checkbox -->
+            <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                <label class="form-check-label text-white-75" for="termsCheck">
+                    I agree to the Terms of Service and Privacy Policy
+                </label>
+            </div>
+
+            <!-- Register Button -->
+            <button type="submit" class="btn btn-primary w-100 py-3 fw-bold login-btn" id="registerBtn">
+                <span class="btn-text">
+                    <i class="bi bi-person-plus me-2"></i>Create Account
+                </span>
+                <span class="btn-loader d-none">
+                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    Loading...
+                </span>
+            </button>
+        </form>
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger mt-3 bg-opacity-50 border-danger text-white">
+                {{ form.non_field_errors.0 }}
+            </div>
+        {% endif %}
+
+        <!-- Login Link -->
+        <div class="text-center mt-4">
+            <span class="text-white-50">Already have an account?</span>
+            <a href="{% url 'login' %}" class="text-primary text-decoration-none fw-semibold ms-1">
+                Sign In
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/register.js' %}"></script>
+{% endblock %}

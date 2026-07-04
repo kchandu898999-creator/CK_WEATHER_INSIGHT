@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+
+<div class="auth-container d-flex align-items-center justify-content-center py-5">
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <i class="bi bi-cloud-sun text-primary display-3 mb-3"></i>
+            <h1 class="auth-title">CK Weather Insight</h1>
+            <p class="text-white-50">Welcome back! Please sign in.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Username -->
+            <div class="mb-3">
+                <label for="id_username" class="form-label text-white-75 fw-semibold">
+                    <i class="bi bi-person me-2"></i>Username
+                </label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0">
+                        <i class="bi bi-person text-white-50"></i>
+                    </span>
+                    {{ form.username }}
+                </div>
+                {% if form.username.errors %}
+                <div class="text-danger small mt-1">{{ form.username.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label for="id_password" class="form-label text-white-75 fw-semibold">
+                    <i class="bi bi-lock me-2"></i>Password
+                </label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0">
+                        <i class="bi bi-lock text-white-50"></i>
+                    </span>
+                    {{ form.password }}
+                    <button class="btn btn-outline-secondary border-start-0 toggle-password" type="button"
+                        id="togglePassword">
+                        <i class="bi bi-eye-slash text-white-50"></i>
+                    </button>
+                </div>
+                {% if form.password.errors %}
+                <div class="text-danger small mt-1">{{ form.password.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                    {{ form.remember }}
+                    <label class="form-check-label text-white-75" for="id_remember">
+                        Remember Me
+                    </label>
+                </div>
+                <a href="#" class="forgot-link text-decoration-none">
+                    Forgot Password?
+                </a>
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="btn btn-primary w-100 py-3 fw-bold login-btn" id="loginBtn">
+                <span class="btn-text">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                </span>
+                <span class="btn-loader d-none">
+                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    Loading...
+                </span>
+            </button>
+        </form>
+
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger mt-3 bg-opacity-50 border-danger text-white">
+            {{ form.non_field_errors.0 }}
+        </div>
+        {% endif %}
+
+        {% load socialaccount %}
+     
+        <div class="my-4 d-flex align-items-center gap-3">
+            <hr class="flex-grow-1 opacity-25">
+            <span class="text-white-50 small">or continue with</span>
+            <hr class="flex-grow-1 opacity-25">
+        </div>
+        <a href="{% provider_login_url 'google' %}" class="btn btn-outline-light w-100 mb-3">
+            <i class="bi bi-google me-2"></i>Sign in with Google
+        </a>
+        
+
+        <!-- Register Link -->
+        <div class="text-center mt-4">
+            <span class="text-white-50">Don't have an account?</span>
+            <a href="{% url 'register' %}" class="text-primary text-decoration-none fw-semibold ms-1">
+                Sign Up
+            </a>
+            <div class="divider">
+                <span>OR</span>
+            </div>
+            {% comment %}
+            {% load socialaccount %}
+
+            <a href="{% provider_login_url 'google' %}" class="btn btn-danger w-100 mt-3">
+                <i class="fab fa-google"></i>
+                Continue with Google
+            </a>
+            {% endcomment %}
+        </div>
+    </div>
+</div>
+
+
+
+<script src="{% static 'js/login.js' %}"></script>
+{% load socialaccount %}
+
+
+{% endblock %}

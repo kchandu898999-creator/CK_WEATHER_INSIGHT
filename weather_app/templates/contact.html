@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold mb-3">
+            <i class="bi bi-envelope-paper me-3"></i>Contact Us
+        </h1>
+        <p class="lead">We'd love to hear from you! Send us a message.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card p-4 h-100">
+                <h3 class="fw-bold mb-4">Get In Touch</h3>
+                
+                <div class="mb-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-primary bg-opacity-25 rounded-circle p-3">
+                            <i class="bi bi-envelope text-primary fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-semibold mb-0">Email</h6>
+                            <p class="text-white-50 mb-0">contact@ckweatherinsight.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-success bg-opacity-25 rounded-circle p-3">
+                            <i class="bi bi-geo-alt text-success fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-semibold mb-0">Location</h6>
+                            <p class="text-white-50 mb-0">Worldwide</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-warning bg-opacity-25 rounded-circle p-3">
+                            <i class="bi bi-clock text-warning fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-semibold mb-0">Response Time</h6>
+                            <p class="text-white-50 mb-0">Within 24 hours</p>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <h5 class="fw-semibold mb-3">Follow Us</h5>
+                <div class="d-flex gap-3">
+                    <a href="#" class="btn btn-outline-light rounded-circle" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-twitter"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline-light rounded-circle" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline-light rounded-circle" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline-light rounded-circle" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-github"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card p-4">
+                <h3 class="fw-bold mb-4">Send Us a Message</h3>
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Your Name</label>
+                        <input type="text" class="form-control" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email Address</label>
+                        <input type="email" class="form-control" placeholder="john@example.com" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Subject</label>
+                        <input type="text" class="form-control" placeholder="How can we help?" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Message</label>
+                        <textarea class="form-control" rows="5" placeholder="Your message here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-3 fw-semibold">
+                        <i class="bi bi-send me-2"></i>Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
